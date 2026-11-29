@@ -1,45 +1,70 @@
-# Get Me A Chai ☕
+# ☕ Get Me A Chai
 
-A simple full-stack crowdfunding web app (inspired by Buy Me a Coffee) built as a student learning project with Next.js App Router, React, Tailwind CSS, MongoDB, NextAuth.js, and Razorpay (test mode).
+A full-stack creator support platform inspired by Buy Me a Coffee. It allows creators to build personalized pages, connect with supporters, and receive contributions through secure online payments.
 
-## Features
+🌐 **Live Demo:** https://get-me-a-chai2-mu.vercel.app/
 
-- **Home Page (`/`)**: Hero section, 3-card overview ("Your fans can buy you a chai"), navbar, and footer.
-- **Authentication (`/login`)**: Sign in with GitHub or Google using NextAuth.js.
-- **Dashboard (`/dashboard`)**: Update your profile (`name`, `username`, `profilepic`, `coverpic`) and add your Razorpay test keys (`razorpayid`, `razorpaysecret`).
-- **Public Profile Page (`/[username]`)**: View a creator's cover photo, avatar, supporter count, total raised, Top 10 Supporters list, and send a payment via Razorpay with quick ₹10 / ₹20 / ₹30 buttons and toast notifications.
+## ✨ Features
 
-## Tech Stack
+- **Authentication:** Sign in using Google and GitHub with NextAuth.js.
+- **Creator Dashboard:** Manage your profile and payment details.
+- **Personalized Pages:** Custom username, profile picture, and cover image.
+- **Support Creators:** Allow fans to contribute money to their favorite creators.
+- **Razorpay Integration:** Secure payment processing with Razorpay.
+- **Supporter Rankings:** Display the top 10 supporters.
+- **Payment History:** Track successful contributions.
+- **Responsive Design:** Clean and responsive user interface.
 
-- Next.js (App Router) & React (JavaScript, functional components & hooks)
-- Tailwind CSS
-- MongoDB & Mongoose
-- NextAuth.js (GitHub & Google OAuth)
-- Razorpay (Test Mode)
-- React Toastify
+## 🛠️ Tech Stack
 
-## Setup Instructions
+| Technology | Purpose |
+|---|---|
+| Next.js 14 | React framework |
+| React 18 | Frontend UI |
+| Tailwind CSS 3 | Styling |
+| MongoDB | Database |
+| Mongoose | Database modeling |
+| NextAuth.js | Authentication |
+| Razorpay | Payment integration |
+| React Toastify | Notifications |
 
-### 1. Install dependencies
+## 📸 Project Overview
+
+Visit the live website:
+
+https://get-me-a-chai2-mu.vercel.app/
+
+## ⚙️ Installation & Setup
+
+Follow these steps to run the project locally.
+
+**1. Clone the repository**
+
+```bash
+git clone https://github.com/prafull16/Get-Me-A-Chai.git
+```
+
+**2. Navigate to the project folder**
+
+```bash
+cd Get-Me-A-Chai
+```
+
+**3. Install dependencies**
 
 ```bash
 npm install
 ```
 
-### 2. Configure environment variables
+**4. Configure environment variables**
 
-Copy `.env.example` to `.env.local`:
-
-```bash
-cp .env.example .env.local
-```
-
-Fill in the values inside `.env.local`:
+Create a `.env.local` file in the root directory and add the following variables:
 
 ```env
-MONGODB_URI=mongodb://127.0.0.1:27017/get-me-a-chai
+MONGODB_URI=your_mongodb_connection_string
+
 NEXTAUTH_URL=http://localhost:3000
-NEXTAUTH_SECRET=your_random_secret_string
+NEXTAUTH_SECRET=your_nextauth_secret
 
 GITHUB_ID=your_github_client_id
 GITHUB_SECRET=your_github_client_secret
@@ -47,22 +72,56 @@ GITHUB_SECRET=your_github_client_secret
 GOOGLE_ID=your_google_client_id
 GOOGLE_SECRET=your_google_client_secret
 
-NEXT_PUBLIC_RAZORPAY_KEY_ID=rzp_test_your_key_id
-RAZORPAY_KEY_ID=rzp_test_your_key_id
-RAZORPAY_KEY_SECRET=your_razorpay_test_secret
+NEXT_PUBLIC_RAZORPAY_KEY_ID=your_razorpay_key_id
+RAZORPAY_KEY_ID=your_razorpay_key_id
+RAZORPAY_KEY_SECRET=your_razorpay_key_secret
 ```
 
-Where to get these keys:
-- **MongoDB**: Local MongoDB Compass URI or a free MongoDB Atlas cluster connection string.
-- **NEXTAUTH_SECRET**: Any long random string (you can generate one with `openssl rand -base64 32`).
-- **GitHub OAuth**: GitHub Settings -> Developer Settings -> OAuth Apps -> Callback URL: `http://localhost:3000/api/auth/callback/github`.
-- **Google OAuth**: Google Cloud Console -> APIs & Services -> Credentials -> OAuth 2.0 Client ID -> Redirect URI: `http://localhost:3000/api/auth/callback/google`.
-- **Razorpay**: Create a Razorpay account, switch to **Test Mode**, and generate your API Key ID & Secret from Settings -> API Keys.
+Replace the placeholder values with your actual credentials.
 
-### 3. Run the development server
+**5. Start the development server**
 
 ```bash
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+**6. Open in your browser**
+
+```text
+http://localhost:3000
+```
+
+## 🔐 Environment Configuration
+
+You need the following services to run the complete application:
+
+- MongoDB Atlas – Database hosting
+- GitHub OAuth – GitHub authentication
+- Google Cloud Console – Google authentication
+- Razorpay – Payment gateway (Test Mode for development)
+
+## 💳 Payments
+
+This project integrates Razorpay for processing contributions.
+
+- Test Mode is used for development.
+- Payments are verified using Razorpay signature verification.
+- Only successfully verified payments are marked as completed.
+
+## 🚀 Deployment
+
+The application is deployed using Vercel.
+
+**Live Website:** https://get-me-a-chai2-mu.vercel.app/
+
+## 👨‍💻 Author
+
+**Prafull Baghel**
+
+- GitHub: [@prafull16](https://github.com/prafull16)
+- LinkedIn: [Prafull Baghel](https://www.linkedin.com/in/prafull-baghel/)
+
+---
+
+⭐ If you like this project, consider giving it a star on GitHub!
+
